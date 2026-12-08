@@ -1,0 +1,16 @@
+{
+  "name": "thub-agent-skill",
+  "owner": {
+    "name": "Trends Hunters"
+  },
+  "metadata": {
+    "description": "Skills for agents that work with the THub (Trends Hunters Hub) GraphQL API."
+  },
+  "plugins": [
+    {
+      "name": "thub-api",
+      "source": "./plugins/thub-api",
+      "description": "Work with the THub GraphQL API: tokens, schema discovery, consignment intake, items, sales, parties, payouts and finance reads."
+    }
+  ]
+}

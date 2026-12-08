@@ -1,0 +1,19 @@
+# variables: {"f": {"search": "TH-00000013"}}
+query Items($f: ItemListFilterInput, $after: String) {
+  items(filters: $f, page: { first: 50, after: $after }) {
+    totalCount
+    hasNextPage
+    endCursor
+    items {
+      id
+      article
+      name
+      brandName
+      state
+      salePrice { amount currency }
+      pricesHidden
+      consignor { id displayName }
+      location { code name }
+    }
+  }
+}
