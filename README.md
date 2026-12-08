@@ -35,6 +35,28 @@ Check:
 python3 plugins/thub-api/skills/thub-graphql/scripts/thub_gql.py query '{ me { name role } }'
 ```
 
+### Windows
+
+Claude Code on Windows runs its commands in Git Bash, so the skill's examples work as written; two things differ:
+
+- **Python**: install Python 3.8+ from python.org (tick "Add python.exe to PATH"). Call it as `python` or `py -3`; a bare `python3` is often the Microsoft Store stub that opens the Store instead of running.
+- **Variables**: set them once for your Windows user, then restart Claude Code (and the terminal) so it sees them:
+
+  ```powershell
+  setx THUB_API_URL "https://thub.digitalspace.studio"
+  setx THUB_API_TOKEN "crm_at_..."
+  ```
+
+  Or put them in your user-level `%USERPROFILE%\.claude\settings.json` under `"env"` (never in a project's `.claude/settings.json`, which gets committed).
+
+Check in PowerShell:
+
+```powershell
+python plugins\thub-api\skills\thub-graphql\scripts\thub_gql.py query "{ me { name role } }"
+```
+
+The script prints UTF-8 itself, so Cyrillic names come out right in any Windows console or pipe.
+
 ## 2. Install in Claude Code
 
 From the Git URL of this repository:

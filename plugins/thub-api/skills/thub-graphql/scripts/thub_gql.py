@@ -242,7 +242,18 @@ def cmd_upload(a):
     return emit(gql(UPLOAD_CONFIRM, {"id": data["evidence"]["id"]}, timeout=120))
 
 
+def _utf8_stdio():
+    """Windows consoles and pipes default to a legacy code page (cp1252/cp866), which cannot
+    print Cyrillic names and fails with UnicodeEncodeError; always write UTF-8."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv=None):
+    _utf8_stdio()
     p = argparse.ArgumentParser(description="THub GraphQL client (stdlib only).")
     sub = p.add_subparsers(dest="cmd", required=True)
 

@@ -18,6 +18,8 @@ Helper (Python 3 stdlib only):
 
 ```bash
 D=<this skill dir>; S=$D/scripts/thub_gql.py
+# Python: `python3` on Linux/macOS; on Windows use `python` or `py -3` (a bare `python3` there
+# is often the Microsoft Store stub). The examples below run in bash (Git Bash on Windows).
 python3 $S query '{ me { id name role permissions } }'
 python3 $S query -f $D/examples/items-search.graphql -v '{"f":{"search":"TH-00000013"}}'
 python3 $S introspect --sdl > thub.graphql      # schema; needs a valid token
