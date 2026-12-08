@@ -2,7 +2,7 @@
 """Minimal THub GraphQL client (Python 3 standard library only).
 
 Environment:
-  THUB_API_URL    base URL of the server, e.g. https://thub.digitalspace.studio
+  THUB_API_URL    base URL of the server, e.g. https://thub.cloud.1608.dev
                   (a full .../api/graphql URL is accepted too)
   THUB_API_TOKEN  personal API token (crm_at_...) or a session access token
 
@@ -60,7 +60,7 @@ UPLOAD_CONFIRM = """mutation Confirm($id: ID!) {
 def endpoint():
     base = os.environ.get("THUB_API_URL", "").strip().rstrip("/")
     if not base:
-        sys.exit("THUB_API_URL is not set (e.g. https://thub.digitalspace.studio)")
+        sys.exit("THUB_API_URL is not set (e.g. https://thub.cloud.1608.dev)")
     if base.endswith("/graphql"):
         return base
     if base.endswith("/api"):

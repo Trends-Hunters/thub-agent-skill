@@ -11,7 +11,7 @@ THub is the single database and API of the Trends Hunters consignment shop. Ever
 
 - Endpoint: `POST <base>/api/graphql`, JSON body `{ "query": "...", "variables": {...} }`.
 - Header: `Authorization: Bearer crm_at_…` (the raw personal API token). The token does not expire; it works until revoked.
-- Environment for the helper script: `THUB_API_URL` (base URL, e.g. `https://thub.digitalspace.studio` for staging, or a full `…/api/graphql`) and `THUB_API_TOKEN`.
+- Environment for the helper script: `THUB_API_URL` (base URL, e.g. `https://thub.cloud.1608.dev`, or a full `…/api/graphql`) and `THUB_API_TOKEN`.
 - Never print, log, commit or paste the token into chat output. If it may have leaked, the owner revokes it on their profile.
 
 Helper (Python 3 stdlib only):
@@ -53,4 +53,4 @@ python3 $S introspect --sdl > thub.graphql      # schema; needs a valid token
 - Prices, personal data (full name, tax id, passport, email) and requisites come back empty or hidden when the owner lacks `item-price:read`, `party-pii:read` or `party-requisites:read`. `pricesHidden` / `personalDataHidden` tell you so — do not report hidden fields as "empty".
 - Show articles as returned (`TH-00001234`). The old BAS form `НФ-…` was renamed to `TH-…`; it is still accepted in search.
 - Do not invent workflow states. `itemStates` lists them with labels in uk/ru/en.
-- Staging (`thub.digitalspace.studio`) holds real customer data. Do not create test records there without the user's explicit consent.
+- The THub server (`thub.cloud.1608.dev`) holds real customer data. Do not create test records there without the user's explicit consent.

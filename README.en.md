@@ -17,17 +17,19 @@ plugins/thub-api/
 
 ## 1. Get an API token
 
-1. Sign in to THub (staging: https://thub.digitalspace.studio).
+1. Sign in to THub: https://thub.cloud.1608.dev
 2. Open your profile → **API tokens** → **Issue token**, give it a label (for example "Claude — laptop").
 3. Copy the `crm_at_…` token right away: it is shown once.
 4. The page **API connection** (`/settings/api`) shows the endpoints of the server you are on.
+
+Screenshots of each step are in the Ukrainian [README](README.md#1-отримайте-api-токен) (`docs/img/`).
 
 The token acts **with your rights**, and every action is audited as an agent action under your name. Keep it like a password; revoke it on the same page if it may have leaked.
 
 Set it in your shell (not in any file in a repository):
 
 ```bash
-export THUB_API_URL=https://thub.digitalspace.studio
+export THUB_API_URL=https://thub.cloud.1608.dev
 export THUB_API_TOKEN=crm_at_...
 ```
 
@@ -45,7 +47,7 @@ Claude Code on Windows runs its commands in Git Bash, so the skill's examples wo
 - **Variables**: set them once for your Windows user, then restart Claude Code (and the terminal) so it sees them:
 
   ```powershell
-  setx THUB_API_URL "https://thub.digitalspace.studio"
+  setx THUB_API_URL "https://thub.cloud.1608.dev"
   setx THUB_API_TOKEN "crm_at_..."
   ```
 
@@ -84,7 +86,7 @@ The Claude Desktop app has two modes, and the skill behaves differently in each.
 
 **Regular chat (not recommended yet).** You can upload the skill as a ZIP: **Customize → Skills → + → Upload a skill**. The archive's root must hold the folder `thub-graphql/` with `SKILL.md` inside it. This needs code execution turned on (**Settings → Capabilities**). But in chat the script runs in Anthropic's sandbox, not on your machine:
 - it does not see your environment variables, so the token would have to be pasted into the chat, which you must not do;
-- outbound access to `thub.digitalspace.studio` has to be allowed by the organization owner (Team/Enterprise: **Organization settings → Capabilities → network egress**, allowed domains). Personal plans do not seem to allow an arbitrary domain.
+- outbound access to `thub.cloud.1608.dev` has to be allowed by the organization owner (Team/Enterprise: **Organization settings → Capabilities → network egress**, allowed domains). Personal plans do not seem to allow an arbitrary domain.
 
 The right way to use THub from chat is an MCP connector with sign-in. It does not exist yet.
 
@@ -103,7 +105,7 @@ The skill is a plain folder with a `SKILL.md`, so it works anywhere skills or in
 
 ## Safety
 
-- Staging holds real customer data. Do not create test records there without agreement.
+- The THub server holds real customer data. Do not create test records there without agreement.
 - The skill tells the agent to confirm with you before any call that moves money, stock or documents.
 - Never commit tokens. `.gitignore` already excludes `.env*` files.
 
