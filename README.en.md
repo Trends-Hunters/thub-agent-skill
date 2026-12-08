@@ -72,6 +72,22 @@ Restart Claude Code if asked. The skill `thub-graphql` loads by itself when a ta
 
 Without the marketplace: copy `plugins/thub-api/skills/thub-graphql` into `~/.claude/skills/` (for you) or `.claude/skills/` of a project (for the team).
 
+### Claude Desktop
+
+The Claude Desktop app has two modes, and the skill behaves differently in each.
+
+**Code tab (recommended).** This is Claude Code inside the app window. The script runs on your machine and sees your `THUB_API_URL` and `THUB_API_TOKEN`.
+
+1. Set the variables as in section 1. On Windows use `setx` or the system environment variables: Desktop does not read the PowerShell profile. Then quit and reopen Desktop.
+2. Open the **Code** tab, click **+** next to the input → **Add plugins**, add the marketplace by this repository's Git URL and install `thub-api`. You can also type the same `/plugin …` commands as above, or copy the `thub-graphql` folder into `~/.claude/skills/`.
+3. WSL sessions do not support plugins, so on Windows use a normal local session.
+
+**Regular chat (not recommended yet).** You can upload the skill as a ZIP: **Customize → Skills → + → Upload a skill**. The archive's root must hold the folder `thub-graphql/` with `SKILL.md` inside it. This needs code execution turned on (**Settings → Capabilities**). But in chat the script runs in Anthropic's sandbox, not on your machine:
+- it does not see your environment variables, so the token would have to be pasted into the chat, which you must not do;
+- outbound access to `thub.digitalspace.studio` has to be allowed by the organization owner (Team/Enterprise: **Organization settings → Capabilities → network egress**, allowed domains). Personal plans do not seem to allow an arbitrary domain.
+
+The right way to use THub from chat is an MCP connector with sign-in. It does not exist yet.
+
 ## 3. Other agents
 
 The skill is a plain folder with a `SKILL.md`, so it works anywhere skills or instruction files are read:
