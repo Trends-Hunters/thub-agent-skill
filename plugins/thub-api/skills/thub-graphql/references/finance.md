@@ -11,6 +11,7 @@ The shop owes a consignor the payout of every sold item. Debts and cash live in 
 | Prepared payouts waiting | `preparedPayouts` | `payout:read` |
 | Consignor confirmation link | `issuePayoutConfirmationLink` | `payout-confirmation:issue` |
 | Cashbox statement | `cashboxMovements` | `cash-operation:read` |
+| Is there enough cash to pay the consignors | `cashCoverageSummary` | `cashbox:read` + `debts-report:read` |
 | Commission by month | `commissionMonth(month, year)` | `commission-report:read` |
 | Shop's own exchange rates | `ownDailyRates(date)` | `exchange-rate:read` |
 
@@ -34,6 +35,20 @@ query DebtsOnDay($f: DebtsReportFilterInput!) {
 ```
 
 `DebtsReportFilterInput`: `day` (required, `YYYY-MM-DD`), `currency`, `search`, `onlyWithDebt`; pass the returned `token` back to page the same snapshot, and to `consignorDebtsReportEntries(consignorPartyId, token)` for the entries.
+
+## Cash against debts
+
+```graphql
+query Coverage {
+  cashCoverageSummary {
+    day baseCurrency difference hasShortfall isPartial missingRateCurrencies
+    earlierRates { currency day }
+    currencies { currency cash debt pendingPayouts difference short }
+  }
+}
+```
+
+Per currency: `cash` in active cashboxes, `debt` to consignors (everything accrued, not only due; `pendingPayouts` is already inside it), `difference = cash − debt`, `short` when below zero. The top-level `difference` is the total in `baseCurrency` at the shop's own rate; `isPartial` means the currencies in `missingRateCurrencies` had no usable rate and are left out.
 
 ## Payouts
 

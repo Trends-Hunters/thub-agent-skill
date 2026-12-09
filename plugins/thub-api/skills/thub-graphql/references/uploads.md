@@ -28,7 +28,9 @@ The helper does all three: `python3 scripts/thub_gql.py upload --owner-type item
 | `ownerType` | Labels |
 |-------------|--------|
 | `item` | `MAIN`, `DEFECT`, `SET`, `CODE_OR_STAMP`, `OTHER` |
-| `sale` | receipts, proofs |
+| `sale` | receipts and other files of an existing sale |
+| `sale-payment-proof` | proof of a cashless payment, uploaded **before** `confirmSale`; `ownerId` is the sale's idempotency key (a UUID) — see [sales.md](sales.md) |
+| `sale-line-haggle` | the consignor's consent to a smaller payout; `ownerId` is the sale line id |
 | `offer` | `ACT`, `SIGNATURE_IMAGE`, `SIGNED_ACT` (legacy signing path) |
 | `cash-transfer`, `consignor-contract` (`PAPER_CONTRACT`) | proofs, scans |
 

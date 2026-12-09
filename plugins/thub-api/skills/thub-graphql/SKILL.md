@@ -43,8 +43,8 @@ python3 $S introspect --sdl > thub.graphql      # schema; needs a valid token
 | Find items, photos, history; move; change state | `items`, `item`, `itemPhotos`, `itemHistory`, `moveItem`, `transitionItem` | [items.md](references/items.md) |
 | Consignment intake: draft → signing link → signature webhook; contract; returns | `createIntakeDraft`, `issueOfferSigningLink`, `partyContracts`, `createReturnDraft` | [intake-and-signing.md](references/intake-and-signing.md) |
 | Parties: find, create, update a consignor or buyer | `partiesByPhoneTail`, `parties`, `createParty`, `updateParty` | [parties.md](references/parties.md) |
-| Sell items, read and reverse sales | `cashboxes`, `saleLineQuotes`, `confirmSale`, `sales`, `reverseSale` | [sales.md](references/sales.md) |
-| Consignor debts, payouts, cashbox statement, reports | `consignorPayables`, `preparePayout`, `confirmPayout`, `cashboxMovements`, `commissionMonth` | [finance.md](references/finance.md) |
+| Sell items (cashless payments need a proof file), credit a seller, haggle with the consignor, read and reverse sales | `cashboxes`, `saleLineQuotes`, `confirmSale`, `saleSellers`, `recordSaleLineHaggle`, `sales`, `reverseSale` | [sales.md](references/sales.md) |
+| Consignor debts, payouts, cashbox statement, reports | `consignorPayables`, `preparePayout`, `confirmPayout`, `cashboxMovements`, `cashCoverageSummary`, `commissionMonth` | [finance.md](references/finance.md) |
 | File uploads (photos, acts, receipts) | `requestEvidenceUpload` → `PUT` → `confirmEvidenceUpload` | [uploads.md](references/uploads.md) |
 
 ## Hard rules

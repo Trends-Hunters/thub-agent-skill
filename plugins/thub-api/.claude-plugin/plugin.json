@@ -1,7 +1,7 @@
 {
   "name": "thub-api",
   "description": "Work with the THub (Trends Hunters Hub) GraphQL API with a personal API token: schema discovery, consignment intake and signing links, items, sales, parties, payouts and finance reads.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Trends Hunters"
   }
