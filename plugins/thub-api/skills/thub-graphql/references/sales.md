@@ -59,6 +59,7 @@ mutation Sell($i: ConfirmSaleInput!) {
 
 - Payments must cover the lines exactly in each currency (`PAYMENT_SHORTFALL` / `PAYMENT_EXCESS`).
 - A line is sold in the item's sale currency. To take another currency name it on the line (`"currency": "UAH"`); the list price is converted at the shop's **own rate** of the day (never NBU); a missing rate → `LEDGER_RATE_MISSING`. The consignor is then owed in the currency the buyer paid; an explicit `consignorPayout` on the line overrides the converted payout.
+- Any line may name `consignorPayout`, also one sold in the card's own currency: the payout is then in the line's currency and the line is ordinary (commission = sale price − payout). A card priced 30 000 UAH and owed 450 EUR, sold in UAH with `"consignorPayout": "21000"`, owes the consignor 21 000 UAH, not 450 EUR. When the payout differs from the card's, the line returns `cardPayout` and `cardPayoutCurrency` (plus `payoutConversionRate` only when converted). A line without `consignorPayout` is confirmed as before (the card payout, converted only for a chosen currency other than the item currency).
 - `effectiveDate: "YYYY-MM-DD"` dates the sale in the past (needs `sale:backdate`; limited by the organization setting).
 - The items move to `SOLD`; the consignor's debt is accrued.
 
